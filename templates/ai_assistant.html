@@ -1,0 +1,77 @@
+{% load static %}
+{% include "includes/copyright.html" %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Farming Assistant</title>
+    <link rel="stylesheet" href="{% static 'css/ai_chat.css' %}">
+</head>
+
+<body>
+
+<!-- ===== BACK NAVIGATION ===== -->
+<div class="back-bar">
+    <span class="back-btn" onclick="history.back()">⬅ Back</span>
+    <span class="page-title">
+        {{ page_title|default:"AI Assistant" }}
+    </span>
+</div>
+
+<div class="container">
+
+    <h1>🤖 AI Farming Assistant</h1>
+    <p class="subtitle">Ask any farming question</p>
+
+    <!-- ✅ Chat Input (IMPORTANT FIX) -->
+    <form method="POST"
+          action="{% url 'chatbot' %}"
+          class="chat-box">
+        {% csrf_token %}
+
+        <input type="text"
+               name="message"
+               placeholder="Ask about crops, disease, fertilizer, weather..."
+               value="{{ user_message|default:'' }}"
+               required>
+
+        <button type="submit" class="btn green">Ask</button>
+    </form>
+
+    <!-- ===== CHAT AREA ===== -->
+    {% if answer %}
+    <div class="chat-area">
+
+        <!-- User Message -->
+        <div class="chat-message user">
+            <div class="avatar">👨‍🌾</div>
+            <div class="bubble">
+                {{ user_message }}
+            </div>
+        </div>
+
+        <!-- AI Message -->
+        <div class="chat-message ai">
+            <div class="avatar">🤖</div>
+            <div class="bubble">
+                {{ answer }}
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- Optional error -->
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="back">
+        <a href="{% url 'dashboard' %}" class="btn outline">⬅ Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

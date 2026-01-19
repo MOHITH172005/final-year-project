@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🌱 FARMER ADMIN</h2>
+        <ul>
+            <li>📊 Dashboard</li>
+            <li>👨‍🌾 Farmers</li>
+            <li>🌾 Crops</li>
+            <li>🤖 AI / ML</li>
+            <li>🌦 Weather</li>
+            <li>🦠 Diseases</li>
+            <li class="active">🔓 Unblock Requests</li>
+            <li>🔔 Notifications</li>
+            <li>⚙ Settings</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Admin Dashboard</h1>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </header>
+
+        <!-- STATS -->
+        <section class="cards">
+
+            <div class="card">
+                ✅<br>
+                <b>{{ active_farmers }}</b>
+                <span>Active Farmers</span>
+            </div>
+
+            <div class="card">
+                👨‍🌾<br>
+                <b>{{ total_farmers }}</b>
+                <span>Registered Farmers</span>
+            </div>
+
+            <div class="card">
+                🤖<br>
+                <b>{{ ai_requests }}</b>
+                <span>AI Requests</span>
+            </div>
+
+            <div class="card">
+                🌦<br>
+                <b>{{ weather_requests }}</b>
+                <span>Weather</span>
+            </div>
+
+            <div class="card">
+                📈<br>
+                <b>{{ ml_usage }}</b>
+                <span>ML Usage</span>
+            </div>
+
+            <!-- 🔓 FIXED UNBLOCK REQUESTS CARD -->
+            <div class="card danger">
+                🔓<br>
+                <b>{{ pending_unblock_count }}</b>
+                <span>Pending Unblock Requests</span>
+            </div>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+            <div class="box">👨‍🌾 Farmer Management</div>
+            <div class="box">🌾 Crop Analytics</div>
+            <div class="box">🤖 AI Monitoring</div>
+            <div class="box">🦠 Disease Control</div>
+            <div class="box">🌦 Weather Control</div>
+            <div class="box">🔔 Notifications</div>
+            <div class="box">📊 Reports</div>
+            <div class="box">⚙ System Settings</div>
+        </section>
+
+        <!-- 🔓 UNBLOCK REQUESTS TABLE -->
+        <section style="margin-top:40px;">
+            <h2>🔓 Pending Unblock Requests</h2>
+
+            {% if pending_unblock_requests %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Farmer ID</th>
+                            <th>Apology Message</th>
+                            <th>Promise</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in pending_unblock_requests %}
+                        <tr>
+                            <td><b>{{ req.farmer.farmer_id }}</b></td>
+                            <td>{{ req.message }}</td>
+                            <td>
+                                {% if req.promise %}
+                                    ✅ Yes
+                                {% else %}
+                                    ❌ No
+                                {% endif %}
+                            </td>
+                            <td>
+                                <td>
+    <form method="post" action="{% url 'approve_unblock' req.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" style="color:green;font-weight:600;">Approve</button>
+    </form>
+
+    <form method="post" action="{% url 'reject_unblock' req.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" style="color:red;font-weight:600;">Reject</button>
+    </form>
+</td>
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No pending unblock requests 🎉</p>
+            {% endif %}
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
