@@ -16,7 +16,7 @@ SECRET_KEY = 'django-insecure-change-this-key-later'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['mohitexch651.pythonanywhere.com']
 
 
 # --------------------------------------------------
